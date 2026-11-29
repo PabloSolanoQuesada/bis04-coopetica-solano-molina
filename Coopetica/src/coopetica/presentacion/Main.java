@@ -7,6 +7,8 @@ package coopetica.presentacion;
 import coopetica.logica.GestionSucursales;
 import coopetica.logica.GestionAsociados;
 import coopetica.logica.GestionAportes;
+import coopetica.logica.GestionPrestamos;
+import coopetica.logica.GestionReportes;
 import javax.swing.SwingUtilities;
 
 /**
@@ -15,7 +17,7 @@ import javax.swing.SwingUtilities;
 public class Main {
 
     /**
-     * Inicia la aplicación
+     * Inicia la aplicacion.
      *
      * @param args Argumentos de ejecucion.
      */
@@ -28,9 +30,18 @@ public class Main {
 
             GestionAsociados gestionAsociados =
                     new GestionAsociados();
-            
+
             GestionAportes gestionAportes =
                     new GestionAportes();
+
+            GestionPrestamos gestionPrestamos =
+                    new GestionPrestamos();
+
+            GestionReportes gestionReportes =
+                    new GestionReportes(
+                            gestionAsociados,
+                            gestionAportes,
+                            gestionPrestamos);
 
             VentanaSucursales ventanaSucursales =
                     new VentanaSucursales(gestionSucursales);
@@ -39,23 +50,23 @@ public class Main {
                     new VentanaAsociados(
                             gestionAsociados,
                             gestionSucursales);
-            
+
             VentanaAportes ventanaAportes =
                     new VentanaAportes(
-                        gestionAportes,
-                        gestionAsociados);
+                            gestionAportes,
+                            gestionAsociados);
+
+            VentanaReportes ventanaReportes =
+                    new VentanaReportes(gestionReportes);
 
             ventanaSucursales.setVisible(true);
             ventanaAsociados.setVisible(true);
             ventanaAportes.setVisible(true);
+            ventanaReportes.setVisible(true);
         });
     }
 }
 
-            
-       
-        
-    
 
      
 
