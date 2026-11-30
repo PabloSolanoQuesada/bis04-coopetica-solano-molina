@@ -4,11 +4,15 @@
  */
 package coopetica.presentacion;
 
-import coopetica.logica.GestionSucursales;
 import coopetica.logica.GestionAsociados;
 import coopetica.logica.GestionAportes;
+import coopetica.logica.GestionCuentas;
 import coopetica.logica.GestionPrestamos;
 import coopetica.logica.GestionReportes;
+import coopetica.logica.GestionSucursales;
+import coopetica.logica.GestorPersistencia;
+import java.io.IOException;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 /**
@@ -25,36 +29,58 @@ public class Main {
 
         SwingUtilities.invokeLater(() -> {
 
-            GestionSucursales gestionSucursales =
-                    new GestionSucursales();
+            GestionSucursales gestionSucursales = new GestionSucursales();
+            GestionAsociados gestionAsociados = new GestionAsociados();
+            GestionAportes gestionAportes = new GestionAportes();
+            GestionCuentas gestionCuentas = new GestionCuentas();
+            GestionPrestamos gestionPrestamos = new GestionPrestamos();
 
-            GestionAsociados gestionAsociados =
-                    new GestionAsociados();
+            GestorPersistencia persistencia = GestorPersistencia.getInstance();
+            try {
+                persistencia.cargarTodo(
+                        gestionSucursales,
+                        gestionAsociados,
+                        gestionAportes,
+                        gestionCuentas,
+                        gestionPrestamos);
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(null,
+                        "No se pudieron cargar los datos previos: " + ex.getMessage(),
+                        "Persistencia", JOptionPane.WARNING_MESSAGE);
+            }
 
-            GestionAportes gestionAportes =
-                    new GestionAportes();
-
-            GestionPrestamos gestionPrestamos =
-                    new GestionPrestamos();
-
-            GestionReportes gestionReportes =
-                    new GestionReportes(
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                try {
+                    persistencia.guardarTodo(
+                            gestionSucursales,
                             gestionAsociados,
                             gestionAportes,
+                            gestionCuentas,
                             gestionPrestamos);
+                } catch (IOException ex) {
+                    System.err.println("Error al guardar datos al cerrar: " + ex.getMessage());
+                }
+            }));
+
+            GestionReportes gestionReportes = new GestionReportes(
+                    gestionAsociados,
+                    gestionAportes,
+                    gestionPrestamos);
 
             VentanaSucursales ventanaSucursales =
                     new VentanaSucursales(gestionSucursales);
 
             VentanaAsociados ventanaAsociados =
-                    new VentanaAsociados(
-                            gestionAsociados,
-                            gestionSucursales);
+                    new VentanaAsociados(gestionAsociados, gestionSucursales);
 
             VentanaAportes ventanaAportes =
-                    new VentanaAportes(
-                            gestionAportes,
-                            gestionAsociados);
+                    new VentanaAportes(gestionAportes, gestionAsociados);
+
+            VentanaCuentas ventanaCuentas =
+                    new VentanaCuentas(gestionCuentas, gestionAsociados);
+
+            VentanaPrestamos ventanaPrestamos =
+                    new VentanaPrestamos(gestionPrestamos, gestionAsociados);
 
             VentanaReportes ventanaReportes =
                     new VentanaReportes(gestionReportes);
@@ -62,11 +88,9 @@ public class Main {
             ventanaSucursales.setVisible(true);
             ventanaAsociados.setVisible(true);
             ventanaAportes.setVisible(true);
+            ventanaCuentas.setVisible(true);
+            ventanaPrestamos.setVisible(true);
             ventanaReportes.setVisible(true);
         });
     }
 }
-
-
-     
-
