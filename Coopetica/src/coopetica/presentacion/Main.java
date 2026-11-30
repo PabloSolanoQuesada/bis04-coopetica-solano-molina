@@ -40,6 +40,7 @@ public class Main {
                 persistencia.cargarTodo(
                         gestionSucursales,
                         gestionAsociados,
+                        gestionAportes,
                         gestionCuentas,
                         gestionPrestamos);
             } catch (IOException ex) {
@@ -53,6 +54,7 @@ public class Main {
                     persistencia.guardarTodo(
                             gestionSucursales,
                             gestionAsociados,
+                            gestionAportes,
                             gestionCuentas,
                             gestionPrestamos);
                 } catch (IOException ex) {

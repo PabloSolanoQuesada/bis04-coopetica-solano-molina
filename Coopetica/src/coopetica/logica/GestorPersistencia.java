@@ -4,6 +4,7 @@
  */
 package coopetica.logica;
 
+import coopetica.modelo.Aporte;
 import coopetica.modelo.Asociado;
 import coopetica.modelo.Cuenta;
 import coopetica.modelo.CuentaAhorro;
@@ -36,6 +37,7 @@ public class GestorPersistencia {
     private final File carpetaDatos;
     private final File archivoSucursales;
     private final File archivoAsociados;
+    private final File archivoAportes;
     private final File archivoCuentas;
     private final File archivoPrestamos;
     private final File archivoCuotas;
@@ -54,6 +56,7 @@ public class GestorPersistencia {
 
         this.archivoSucursales = new File(carpetaDatos, "sucursales.txt");
         this.archivoAsociados = new File(carpetaDatos, "asociados.txt");
+        this.archivoAportes = new File(carpetaDatos, "aportes.txt");
         this.archivoCuentas = new File(carpetaDatos, "cuentas.txt");
         this.archivoPrestamos = new File(carpetaDatos, "prestamos.txt");
         this.archivoCuotas = new File(carpetaDatos, "cuotas.txt");
@@ -83,6 +86,7 @@ public class GestorPersistencia {
             }
             crearSiNoExiste(archivoSucursales);
             crearSiNoExiste(archivoAsociados);
+            crearSiNoExiste(archivoAportes);
             crearSiNoExiste(archivoCuentas);
             crearSiNoExiste(archivoPrestamos);
             crearSiNoExiste(archivoCuotas);
@@ -102,14 +106,16 @@ public class GestorPersistencia {
      *
      * @param gSucursales Gestor de sucursales.
      * @param gAsociados Gestor de asociados.
+     * @param gAportes Gestor de aportes.
      * @param gCuentas Gestor de cuentas.
      * @param gPrestamos Gestor de prestamos.
      * @throws IOException Si ocurre un error de escritura en disco.
      */
     public void guardarTodo(GestionSucursales gSucursales, GestionAsociados gAsociados,
-            GestionCuentas gCuentas, GestionPrestamos gPrestamos) throws IOException {
+            GestionAportes gAportes, GestionCuentas gCuentas, GestionPrestamos gPrestamos) throws IOException {
         guardarSucursales(gSucursales);
         guardarAsociados(gAsociados);
+        guardarAportes(gAportes);
         guardarCuentas(gCuentas);
         guardarPrestamosYCuotas(gPrestamos);
     }
@@ -119,14 +125,16 @@ public class GestorPersistencia {
      *
      * @param gSucursales Gestor de sucursales.
      * @param gAsociados Gestor de asociados.
+     * @param gAportes Gestor de aportes.
      * @param gCuentas Gestor de cuentas.
      * @param gPrestamos Gestor de prestamos.
      * @throws IOException Si ocurre un error de lectura en disco.
      */
     public void cargarTodo(GestionSucursales gSucursales, GestionAsociados gAsociados,
-            GestionCuentas gCuentas, GestionPrestamos gPrestamos) throws IOException {
+            GestionAportes gAportes, GestionCuentas gCuentas, GestionPrestamos gPrestamos) throws IOException {
         cargarSucursales(gSucursales);
         cargarAsociados(gAsociados, gSucursales);
+        cargarAportes(gAportes, gAsociados);
         cargarCuentas(gCuentas, gAsociados);
         cargarPrestamosYCuotas(gPrestamos, gAsociados);
     }
@@ -148,7 +156,7 @@ public class GestorPersistencia {
                     continue;
                 }
                 String[] partes = linea.split(";");
-                if (partes.length >= 2) {
+                if (partes.length >= 2 && gSucursales.buscarSucursal(partes[0]) == null) {
                     gSucursales.registrarSucursal(partes[0], partes[1]);
                 }
             }
@@ -177,6 +185,41 @@ public class GestorPersistencia {
                     Sucursal sucursal = gSucursales.buscarSucursal(partes[3]);
                     if (sucursal != null && gAsociados.buscarPorCedula(partes[0]) == null) {
                         gAsociados.registrarAsociado(partes[0], partes[1], partes[2], sucursal);
+                    }
+                }
+            }
+        }
+    }
+
+    private void guardarAportes(GestionAportes gAportes) throws IOException {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivoAportes))) {
+            for (Aporte ap : gAportes.listarAportes()) {
+                bw.write(ap.getAsociado().getCedula() + ";" + ap.getSaldo());
+                bw.newLine();
+            }
+        }
+    }
+
+    private void cargarAportes(GestionAportes gAportes, GestionAsociados gAsociados) throws IOException {
+        try (BufferedReader br = new BufferedReader(new FileReader(archivoAportes))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                if (linea.isBlank()) {
+                    continue;
+                }
+                String[] partes = linea.split(";");
+                if (partes.length >= 2) {
+                    try {
+                        Asociado asociado = gAsociados.buscarPorCedula(partes[0]);
+                        double saldo = Double.parseDouble(partes[1]);
+                        if (asociado != null && gAportes.buscarPorCedula(partes[0]) == null) {
+                            gAportes.obtenerAporte(asociado);
+                            if (saldo > 0) {
+                                gAportes.depositar(asociado, saldo);
+                            }
+                        }
+                    } catch (NumberFormatException ex) {
+                        System.err.println("Linea de aporte invalida ignorada: " + linea);
                     }
                 }
             }
