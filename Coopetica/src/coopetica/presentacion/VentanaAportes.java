@@ -130,18 +130,25 @@ public class VentanaAportes extends JFrame {
      */
     
     private void depositar() {
-        try {
-            Asociado asociado = buscarAsociado();
-            double monto = obtenerMonto();
-            
-            gestionAportes.depositar(asociado, monto);
-            
-            areaResultados.setText("");
-        } catch (IllegalArgumentException ex) {
-            mostrarError(ex.getMessage());
-            
-        }
+    try {
+        Asociado asociado = buscarAsociado();
+        double monto = obtenerMonto();
+
+        gestionAportes.depositar(asociado, monto);
+
+        areaResultados.setText(
+                "Deposito realizado correctamente.\n"
+                + "Asociado: " + asociado.getNombre()
+                + "\nMonto depositado: " + monto
+                + "\nSaldo actual: "
+                + gestionAportes.consultarSaldo(asociado));
+
+        txtMonto.setText("");
+
+    } catch (IllegalArgumentException ex) {
+        mostrarError(ex.getMessage());
     }
+}
     
     /**
      * Retira aportes de un asociado.
@@ -156,9 +163,9 @@ public class VentanaAportes extends JFrame {
             
           
         areaResultados.setText(
-                 "Deposito realizado correctamente.\n"
+                 "Retiro realizado correctamente.\n"
                 + "Asociado: " + asociado.getNombre()
-                + "\nMonto depositado: " + monto
+                + "\nMonto retirado: " + monto
                 + "\nSaldo actual: "
                 + gestionAportes.consultarSaldo(asociado));
         txtMonto.setText("");
