@@ -14,8 +14,13 @@ import java.time.LocalDate;
  */
 public class Cuota {
 
+    /** Estado inicial de una cuota pendiente de pago. */
     public static final String ESTADO_PENDIENTE = "PENDIENTE";
+    
+    /** Estado de una cuota que ya fue cancelada por el asociado. */
     public static final String ESTADO_PAGADA = "PAGADA";
+    
+    /** Estado de una cuota cancelada por anulacion del prestamo. */
     public static final String ESTADO_ANULADA = "ANULADA";
 
     private final int numeroCuota;
@@ -47,6 +52,8 @@ public class Cuota {
     }
 
     /**
+     * Obtiene el numero consecutivo de la cuota dentro del plan de pagos.
+     * 
      * @return Numero de la cuota.
      */
     public int getNumeroCuota() {
@@ -54,6 +61,8 @@ public class Cuota {
     }
 
     /**
+     * Obtiene el monto a pagar correspondiente a esta cuota.
+     * 
      * @return Monto de la cuota.
      */
     public double getMonto() {
@@ -61,6 +70,8 @@ public class Cuota {
     }
 
     /**
+     * Obtiene la fecha limite establecida para el pago de la cuota.
+     * 
      * @return Fecha de vencimiento de la cuota.
      */
     public LocalDate getFechaVencimiento() {
@@ -68,6 +79,8 @@ public class Cuota {
     }
 
     /**
+     * Obtiene el estado actual de la cuota.
+     * 
      * @return Estado actual (PENDIENTE, PAGADA o ANULADA).
      */
     public String getEstado() {

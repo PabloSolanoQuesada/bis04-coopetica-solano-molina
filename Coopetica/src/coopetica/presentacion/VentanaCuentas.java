@@ -43,6 +43,14 @@ public class VentanaCuentas extends JFrame {
     private JTextField txtMontoOperacion;
     private JTextArea areaListado;
 
+    
+    /**
+    * Construye la ventana de gestion de cuentas y carga los datos iniciales.
+    *
+    * @param gestionCuentas Gestor de cuentas de la cooperativa.
+    * @param gestionAsociados Gestor de asociados registrados.
+    */
+    
     public VentanaCuentas(GestionCuentas gestionCuentas, GestionAsociados gestionAsociados) {
         this.gestionCuentas = gestionCuentas;
         this.gestionAsociados = gestionAsociados;

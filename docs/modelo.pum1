@@ -1,8 +1,180 @@
 @startuml
-title CoopeTica R.L. - Diagrama de clases
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
 
+package "coopetica.modelo" {
 
-' Diagrama en construcción.
-' Las clases y las relaciones se definirán en equipo.
+    class Sucursal {
+        - codigo : String
+        - nombre : String
+        + getCodigo() : String
+        + getNombre() : String
+    }
 
+    class Asociado {
+        - cedula : String
+        - nombre : String
+        - numeroAsociado : String
+        - sucursal : Sucursal
+        - cuentas : ArrayList<Cuenta>
+        + agregarCuenta(c : Cuenta) : void
+        + getCuentas() : ArrayList<Cuenta>
+    }
+
+    class Aporte {
+        - asociado : Asociado
+        - saldo : double
+        + depositar(monto : double) : void
+        + retirar(monto : double) : void
+        + getSaldo() : double
+    }
+
+    abstract class Cuenta {
+        # numeroCuenta : String
+        # asociado : Asociado
+        # saldo : double
+        + depositar(monto : double) : void
+        + retirar(monto : double) : void
+        + {abstract} aplicarAjusteMensual() : void
+        + {abstract} getTipoCuenta() : String
+    }
+
+    class CuentaAhorro {
+        - tasaInteresMensual : double
+        + aplicarAjusteMensual() : void
+        + getTipoCuenta() : String
+    }
+
+    class CuentaCorriente {
+        - comisionMantenimiento : double
+        + aplicarAjusteMensual() : void
+        + getTipoCuenta() : String
+    }
+
+    interface EstrategiaInteres {
+        + calcularInteresTotal(monto : double, plazoMeses : int) : double
+        + getNombreEstrategia() : String
+    }
+
+    class InteresTasaFija {
+        - tasaAnual : double
+        + calcularInteresTotal(monto : double, plazoMeses : int) : double
+        + getNombreEstrategia() : String
+    }
+
+    class InteresPorPlazo {
+        + calcularInteresTotal(monto : double, plazoMeses : int) : double
+        + getNombreEstrategia() : String
+    }
+
+    class Prestamo {
+        - codigoPrestamo : String
+        - asociado : Asociado
+        - montoPrincipal : double
+        - plazoMeses : int
+        - fechaSolicitud : LocalDate
+        - estrategiaInteres : EstrategiaInteres
+        - cuotas : ArrayList<Cuota>
+        - estado : String
+        - generarCuotas() : void
+        + pagarCuota(numeroCuota : int) : void
+        + anularPrestamo() : void
+        + calcularSaldoPendiente() : double
+    }
+
+    class Cuota {
+        - numeroCuota : int
+        - monto : double
+        - fechaVencimiento : LocalDate
+        - estado : String
+        + marcarPagada() : void
+        + anular() : void
+    }
+}
+
+package "coopetica.logica" {
+
+    class GestionSucursales {
+        - sucursales : ArrayList<Sucursal>
+        + registrarSucursal(codigo : String, nombre : String) : boolean
+        + buscarSucursal(codigo : String) : Sucursal
+    }
+
+    class GestionAsociados {
+        - asociados : ArrayList<Asociado>
+        + registrarAsociado(...) : boolean
+        + buscarAsociado(cedula : String) : Asociado
+    }
+
+    class GestionAportes {
+        - aportes : ArrayList<Aporte>
+        + depositarAporte(cedula : String, monto : double) : void
+        + retirarAporte(cedula : String, monto : double) : void
+    }
+
+    class GestionCuentas {
+        - cuentas : ArrayList<Cuenta>
+        + abrirCuentaAhorro(...) : CuentaAhorro
+        + abrirCuentaCorriente(...) : CuentaCorriente
+        + buscarCuenta(numero : String) : Cuenta
+        + depositar(numero : String, monto : double) : void
+        + retirar(numero : String, monto : double) : void
+    }
+
+    class GestionPrestamos {
+        - prestamos : ArrayList<Prestamo>
+        + tienePrestamoActivo(cedula : String) : boolean
+        + solicitarPrestamo(...) : Prestamo
+        + pagarCuota(codigo : String, numCuota : int) : void
+        + anularPrestamo(codigo : String) : void
+        + listarPrestamosActivos() : ArrayList<Prestamo>
+    }
+
+    class GestionReportes {
+        + generarReporteGeneral(...) : String
+    }
+
+    class GestorPersistencia <<Singleton>> {
+        - {static} instancia : GestorPersistencia
+        - carpetaDatos : File
+        - GestorPersistencia()
+        + {static} getInstance() : GestorPersistencia
+        + guardarTodo(...) : void
+        + cargarTodo(...) : void
+    }
+}
+
+' 1. Herencia / Generalizacion
+Cuenta <|-- CuentaAhorro
+Cuenta <|-- CuentaCorriente
+
+' 2. Implementacion / Realizacion de interfaz
+EstrategiaInteres <|.. InteresTasaFija
+EstrategiaInteres <|.. InteresPorPlazo
+
+' 3. Composicion fuerte (Prestamo crea y controla el ciclo de vida de Cuota)
+Prestamo "1" *-- "1..*" Cuota : genera >
+
+' 4. Agregacion (Asociado agrupa sus Cuentas, Sucursal agrupa Asociados)
+Asociado "1" o-- "0..*" Cuenta : posee >
+Sucursal "1" o-- "0..*" Asociado : adscrito >
+
+' 5. Asociacion y Dependencia
+Asociado "1" -- "0..1" Aporte : mantiene >
+Asociado "1" -- "0..*" Prestamo : solicita >
+Prestamo "0..*" --> "1" EstrategiaInteres : calcula con >
+
+GestionSucursales "1" o-- "0..*" Sucursal
+GestionAsociados "1" o-- "0..*" Asociado
+GestionAportes "1" o-- "0..*" Aporte
+GestionCuentas "1" o-- "0..*" Cuenta
+GestionPrestamos "1" o-- "0..*" Prestamo
+GestionReportes ..> GestionAsociados : consulta >
+GestionReportes ..> GestionCuentas : consulta >
+GestionReportes ..> GestionPrestamos : consulta >
+GestorPersistencia ..> GestionSucursales : persiste >
+GestorPersistencia ..> GestionAsociados : persiste >
+GestorPersistencia ..> GestionAportes : persiste >
+GestorPersistencia ..> GestionCuentas : persiste >
+GestorPersistencia ..> GestionPrestamos : persiste >
 @enduml
