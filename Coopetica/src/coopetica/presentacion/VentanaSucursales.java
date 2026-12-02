@@ -32,7 +32,7 @@ public class VentanaSucursales extends JFrame {
         this.gestion = gestion;
 
         setTitle("CoopeTica R.L. - Sucursales");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
         // Panel para ingresar los datos.

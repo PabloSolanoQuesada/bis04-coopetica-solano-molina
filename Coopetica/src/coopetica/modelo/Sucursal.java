@@ -17,7 +17,7 @@ public class Sucursal {
  * Construye una sucursal con su codigo y nombre.
  * 
  * @param codigo Codigo de la sucursal.
- * @param nombre Nombre de la sucursal.
+ * @param nombre Nuevo nombre de la sucursal.
  */    
     
     public Sucursal(String codigo, String nombre) {

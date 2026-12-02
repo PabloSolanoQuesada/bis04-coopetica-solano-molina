@@ -66,7 +66,7 @@ public class GestionAsociados {
     /**
      * Obtiene todos los asociados.
      * 
-     * @return Lista de los asociados.
+     * @return Copia de la lista de asociados registrados.
      */
     
     public ArrayList<Asociado> listarAsociados() {

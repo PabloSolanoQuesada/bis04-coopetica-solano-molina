@@ -48,7 +48,7 @@ public class GestionAportes {
      * Obtiene el registro de aportes de un asociado.
      * Si no existe, se crea.
      * 
-     * @param asociado Asociado al que pertenece los aportes.
+     * @param asociado Asociado al que pertenecen los aportes.
      * @return Registro de aportes del asociado.
      */
     
@@ -69,7 +69,7 @@ public class GestionAportes {
      * Depositar aportes a un asociado.
      * 
      * @param asociado Asociado que realiza el aporte.
-     * @param monto Monto a retirar.
+     * @param monto Monto a depositar.
      */
     
     public void depositar(Asociado asociado, double monto) {

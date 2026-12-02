@@ -5,6 +5,7 @@
 package coopetica.logica;
 import coopetica.modelo.Sucursal;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * Administrar el registro y consulta de sucursales de Coopetica R.L.
@@ -28,7 +29,7 @@ public class GestionSucursales {
      * 
      * @param codigo Codigo de la sucursal.
      * @param nombre Nombre de la sucursal.
-     * @param true si se registra; false si el codigo ya existe.
+     * @return true si se registra; false si el codigo ya existe.
      */
   
     public boolean registrarSucursal(String codigo, String nombre) {
@@ -52,18 +53,20 @@ public class GestionSucursales {
     
     public Sucursal buscarSucursal(String codigo) {
         
-       if(codigo == null) {
+       if(codigo == null || codigo.isBlank()) {
            return null;
            
        }
-       
-       for (Sucursal sucursal : sucursales ) {
-           if (sucursal.getCodigo().equals(codigo.trim())) {
+       Iterator<Sucursal> iterador = sucursales.iterator();
+       while(iterador.hasNext()) {
+           Sucursal sucursal = iterador.next();
+           
+           if(sucursal.getCodigo().equalsIgnoreCase(codigo.trim())) {
                return sucursal;
            }
        }
-       
        return null;
+       
     }
     
     /**
