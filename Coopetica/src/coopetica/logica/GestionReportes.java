@@ -37,7 +37,7 @@ public class GestionReportes {
     /**
      * Generar el reporte de asociados por sucursal, con sus saldos aportes.
      * 
-     * @return Texto del reporte
+     * @return Texto del reporte.
      */
     public String reporteAsociadosPorSucursal() {
         StringBuilder reporte = new StringBuilder();
@@ -76,16 +76,16 @@ public class GestionReportes {
     }
     
         /**
-         * Generar el reporte de prestamos activos
+         * Generar el reporte de prestamos activos.
          * 
-         * @return Texto del mensaje
+         * @return Texto del reporte de prestamos activos.
          */
     public String reportePrestamosActivos() {
         StringBuilder reporte = new StringBuilder();
         
         reporte.append("COOPETICA R.L.\n");
         reporte.append("REPORTE DE PRESTAMOS ACTIVOS\n");
-        reporte.append("-------------------------------");
+        reporte.append("-------------------------------\n\n");
         
         if(gestionPrestamos.listarPrestamosActivos().isEmpty()) {
             reporte.append("No hay prestamos activos.\n");
@@ -122,7 +122,7 @@ public class GestionReportes {
                     "Saldo pendiente: %.2f%n",
                     prestamo.calcularSaldoPendiente()));
             
-            reporte.append("--------------------------------\n");
+            reporte.append("--------------------------------\n\n");
             
         }
             return reporte.toString();

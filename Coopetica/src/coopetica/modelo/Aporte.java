@@ -15,9 +15,9 @@ public class Aporte {
     private double saldo;
     
     /**
-     * Crear el registro de los reportes de un asociado.
+     * Crear el registro de los aportes de un asociado.
      * 
-     * @param asociado Asociado al que pertenece en los aportes.
+     * @param asociado Asociado al que pertenecen los aportes.
      */
    
    public Aporte(Asociado asociado) {
