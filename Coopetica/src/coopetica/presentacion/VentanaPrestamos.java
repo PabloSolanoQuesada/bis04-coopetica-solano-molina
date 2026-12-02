@@ -46,6 +46,13 @@ public class VentanaPrestamos extends JFrame {
     private JTextField txtCodigoConsulta;
     private JTextField txtNumeroCuota;
     private JTextArea areaDetalle;
+    
+    /**
+    * Construye la ventana de gestion de prestamos y cuotas.
+    *
+    * @param gestionPrestamos Gestor de prestamos de la cooperativa.
+    * @param gestionAsociados Gestor de asociados registrados.
+    */
 
     public VentanaPrestamos(GestionPrestamos gestionPrestamos, GestionAsociados gestionAsociados) {
         this.gestionPrestamos = gestionPrestamos;
