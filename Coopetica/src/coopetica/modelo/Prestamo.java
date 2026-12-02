@@ -14,9 +14,14 @@ import java.util.ArrayList;
  * @author Gabriel Molina
  */
 public class Prestamo {
-
+    
+    /** Estado inicial de un prestamo vigente con cuotas pendientes. */
     public static final String ESTADO_ACTIVO = "ACTIVO";
+    
+    /** Estado de un prestamo cuyas cuotas han sido pagadas en su totalidad. */
     public static final String ESTADO_CANCELADO = "CANCELADO";
+    
+    /** Estado de un prestamo invalidado junto con sus cuotas pendientes. */
     public static final String ESTADO_ANULADO = "ANULADO";
 
     private final String codigoPrestamo;
@@ -146,6 +151,8 @@ public class Prestamo {
     }
 
     /**
+     * Obtiene el codigo identificador unico del prestamo.
+     * 
      * @return Codigo del prestamo.
      */
     public String getCodigoPrestamo() {
@@ -153,6 +160,8 @@ public class Prestamo {
     }
 
     /**
+     * Obtiene el asociado titular del prestamo.
+     * 
      * @return Asociado titular del prestamo.
      */
     public Asociado getAsociado() {
@@ -160,6 +169,8 @@ public class Prestamo {
     }
 
     /**
+     * Obtiene el monto principal aprobado para el prestamo.
+     * 
      * @return Monto principal solicitado.
      */
     public double getMontoPrincipal() {
@@ -167,6 +178,8 @@ public class Prestamo {
     }
 
     /**
+     * Obtiene el plazo total del prestamo en meses.
+     * 
      * @return Plazo en meses.
      */
     public int getPlazoMeses() {
@@ -174,6 +187,8 @@ public class Prestamo {
     }
 
     /**
+     * Obtiene la fecha en que se aprobo y registro el prestamo.
+     * 
      * @return Fecha en que se solicito el prestamo.
      */
     public LocalDate getFechaSolicitud() {
@@ -181,6 +196,8 @@ public class Prestamo {
     }
 
     /**
+     * Obtiene la estrategia de calculo de interes asignada al prestamo.
+     * 
      * @return Estrategia de interes aplicada.
      */
     public EstrategiaInteres getEstrategiaInteres() {
@@ -188,6 +205,8 @@ public class Prestamo {
     }
 
     /**
+     * Obtiene el estado actual del prestamo.
+     * 
      * @return Estado actual del prestamo (ACTIVO, CANCELADO, ANULADO).
      */
     public String getEstado() {

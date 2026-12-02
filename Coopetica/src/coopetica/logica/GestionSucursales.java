@@ -28,7 +28,7 @@ public class GestionSucursales {
      * 
      * @param codigo Codigo de la sucursal.
      * @param nombre Nombre de la sucursal.
-     * @param true si se registra; false si el codigo ya existe.
+     * @return true si se registra; false si el codigo ya existe.
      */
   
     public boolean registrarSucursal(String codigo, String nombre) {

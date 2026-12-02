@@ -12,6 +12,10 @@ package coopetica.modelo;
  * @author Gabriel Molina
  */
 public class InteresPorPlazo implements EstrategiaInteres {
+    
+    /**
+     * Construye una instancia de la estrategia de interes escalonada por plazo.
+     */
 
     @Override
     public double calcularInteresTotal(double monto, int plazoMeses) {
