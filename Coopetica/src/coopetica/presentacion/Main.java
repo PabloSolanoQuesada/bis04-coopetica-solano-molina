@@ -14,6 +14,10 @@ import coopetica.logica.GestorPersistencia;
 import java.io.IOException;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import java.awt.GridLayout;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JButton;
 
 /**
  * Clase principal del sistema CoopeTica R.L.
@@ -85,12 +89,37 @@ public class Main {
             VentanaReportes ventanaReportes =
                     new VentanaReportes(gestionReportes);
 
-            ventanaSucursales.setVisible(true);
-            ventanaAsociados.setVisible(true);
-            ventanaAportes.setVisible(true);
-            ventanaCuentas.setVisible(true);
-            ventanaPrestamos.setVisible(true);
-            ventanaReportes.setVisible(true);
+            JFrame ventanaPrincipal = new JFrame("CoopeTica R.L. - Menú principal");
+
+            ventanaPrincipal.setSize(500, 400);
+            ventanaPrincipal.setLocationRelativeTo(null);
+            ventanaPrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+            JPanel panel = new JPanel(new GridLayout(3, 2, 10, 10));
+
+            JButton btnSucursales = new JButton("Sucursales");
+            JButton btnAsociados = new JButton("Asociados");
+            JButton btnAportes = new JButton("Aportes");
+            JButton btnCuentas = new JButton("Cuentas");
+            JButton btnPrestamos = new JButton("Préstamos");
+            JButton btnReportes = new JButton("Reportes");
+
+            panel.add(btnSucursales);
+            panel.add(btnAsociados);
+            panel.add(btnAportes);
+            panel.add(btnCuentas);
+            panel.add(btnPrestamos);
+            panel.add(btnReportes);
+
+            btnSucursales.addActionListener(e -> ventanaSucursales.setVisible(true));
+            btnAsociados.addActionListener(e -> ventanaAsociados.setVisible(true));
+            btnAportes.addActionListener(e -> ventanaAportes.setVisible(true));
+            btnCuentas.addActionListener(e -> ventanaCuentas.setVisible(true));
+            btnPrestamos.addActionListener(e -> ventanaPrestamos.setVisible(true));
+            btnReportes.addActionListener(e -> ventanaReportes.setVisible(true));
+
+            ventanaPrincipal.add(panel);
+            ventanaPrincipal.setVisible(true);
         });
     }
 }
